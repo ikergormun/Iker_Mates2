@@ -38,7 +38,7 @@ public class CargadorTAD
         return cantidadActual;
     }
 
-    //(Métodos de acceso)
+    // (Métodos de acceso)
     public bool Disparar()
     {
         if (EstaVacia())
@@ -49,6 +49,27 @@ public class CargadorTAD
         cantidadActual--;
         arrayBalas[cantidadActual] = 0;
         return true;
+    }
+
+    public bool RecargarUnaBala()
+    {
+        if (EstaLlena())
+        {
+            return false; // El cargador ya está al máximo
+        }
+
+        arrayBalas[cantidadActual] = 1;
+        cantidadActual++;
+        return true;
+    }
+
+    public void RecargarCompleto()
+    {
+        cantidadActual = capacidadMaxima;
+        for (int i = 0; i < capacidadMaxima; i++)
+        {
+            arrayBalas[i] = 1;
+        }
     }
 }
     
