@@ -190,4 +190,49 @@ public class MiListaEnlazada
     //return final.dato;          // Acceso directo: O(1)
 
     //El precio es que ahora hay que mantener final actualizado en todos los métodos que modifican la lista.
+
+
+
+    // ===== EJERCICIO EXTRA: imprimir en orden inverso =====
+
+    // --- Versión recursiva ---
+    // Método público: quien lo llama no necesita pasar ningún nodo (encapsulación)
+    public void MostrarInversoRecursivo()
+    {
+        MostrarInversoRec(cabeza);
+    }
+
+    // Método privado auxiliar que hace la recursión sobre un nodo
+    private void MostrarInversoRec(Nodo nodo)
+    {
+        // CASO BASE: hemos llegado a null (más allá del último nodo)
+        if (nodo == null) return;
+
+        // CASO RECURSIVO: primero bajamos hasta el final de la lista...
+        MostrarInversoRec(nodo.siguiente);
+
+        // ...y solo al volver (cuando la Pila de Ejecución se deshace) imprimimos.
+        // Por eso sale del último al primero.
+        Debug.Log(nodo.dato);
+    }
+
+    // --- Versión iterativa con Pila ---
+    public void MostrarInversoIterativo()
+    {
+        MiPilaMovimientos pila = new MiPilaMovimientos();
+
+        // 1) Recorremos de principio a fin apilando cada dato
+        Nodo actual = cabeza;
+        while (actual != null)
+        {
+            pila.Apilar(actual.dato);
+            actual = actual.siguiente;
+        }
+
+        // 2) Desapilamos: el último que entró (último nodo) sale el primero
+        while (!pila.EstaVacia())
+        {
+            Debug.Log(pila.Desapilar());
+        }
+    }
 }
